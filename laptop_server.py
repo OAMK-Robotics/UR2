@@ -69,6 +69,7 @@ def process_order(order, ur_dashboard):
         "status": "completed"
     }
 
+# start TCP server to listen for incoming orders from RaspberryPi
 def start_server():
 
     ur_dashboard = URDashboard(
