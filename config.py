@@ -10,6 +10,7 @@ UR_DASHBOARD_PORT = 29999
 LAPTOP_PORT = 5000
 
 UR_PROGRAM_PATH = "/programs/robotics2026/deli.urp"
+RETURN_TRAY_PROGRAM_PATH = "/programs/robotics2026/deli_return_tray.urp"
 
 PI_SERVER_HOST = "0.0.0.0"
 PI_SERVER_PORT = 5000

@@ -1,17 +1,15 @@
 
 import socket
 import json
+from ur_dashboard import URDashboard
 
 from config import (
     PI_SERVER_HOST,
-    PI_SERVER_PORT
-)
-
-from ur_dashboard import URDashboard
-from config import (
+    PI_SERVER_PORT,
     UR_IP, 
     UR_DASHBOARD_PORT, 
-    UR_PROGRAM_PATH
+    UR_PROGRAM_PATH,
+    RETURN_TRAY_PROGRAM_PATH
 )
 
 
@@ -35,25 +33,41 @@ def process_order(order, ur_dashboard):
     print("Sandwich:", sandwich)
 
     # Start UR program and wait for completion
+    print("\nStarting deli.urp program...")
     completed = ur_dashboard.start_program(UR_PROGRAM_PATH)
 
-    if completed:
-        print("UR program completed successfully.")
+    if not completed:
+        print("UR program failed or didnt' complete.")
 
         return {
             "table": table,
             "sandwich": sandwich,
-            "status": "completed"
+            "status": "failed",
+            "error": "UR program failed or didn't complete"
         }
 
-    print("UR program failed or didnt' complete.")
+    print("Sandwich is on serving position, ready for pickup...")
+
+    # start return tray program before accepting new orders
+    print("\nStarting return tray program...")
+    finished = ur_dashboard.start_program(RETURN_TRAY_PROGRAM_PATH)
+    if not finished:
+        print("Return tray program failed or didn't complete.")
+
+        return {
+            "table": table,
+            "sandwich": sandwich,
+            "status": "failed",
+            "error": "Return tray program failed or didn't complete"
+        }
+
+    print("Return tray program completed! Ready for next order...")
 
     return {
         "table": table,
         "sandwich": sandwich,
-        "status": "failed"
+        "status": "completed"
     }
-
 
 def start_server():
 
