@@ -105,9 +105,9 @@ The LED is intended to make the completed order visible without requiring the us
 ### Hardware
 
 - Raspberry Pi 4
-- Green LED
-- 330 Ω resistor
-- GPIO27
+- 3 green LEDs
+- 220 Ω resistor
+- GPIO27 and GPIO22 pin connections
 
 The LED is controlled using Python and the `gpiozero` library.
 
@@ -226,7 +226,7 @@ The laptop TCP server must be running before the Raspberry Pi attempts to send a
 
 From the project root directory:
 
-```powershell
+```
 python laptop_server.py
 ```
 
@@ -237,7 +237,6 @@ The server listens for incoming TCP connections on port `5000`.
 On the Raspberry Pi:
 
 ```bash
-cd ~/robotics2026
 source venv/bin/activate
 python main.py
 ```
